@@ -3,8 +3,11 @@ A Vue + Codex userscript that tests the plugin. `npm test` in the repository
 root builds it, and `tests/build-output.test.mjs` checks the output in `dist/`.
 It also works as a project for testing the plugin by hand on a real wiki.
 
-It imports the plugin from `../../dist/plugin.js`, so build the plugin first
-(`npm run build` in the repository root).
+The fixture depends on the repository-root package via `file:../..` and imports
+it as `vite-plugin-mediawiki-userscript`. Run `npm install` in the repository
+root to link the dependency; the root package's `prepare` script builds it.
+If dependencies are already installed but the build output is missing or stale,
+run `npm run build` in the repository root.
 
 ## What it covers
 - `using` lists `vue`, `pinia`, `@wikimedia/codex`, `mediawiki.String` and
