@@ -14,5 +14,5 @@ declare module 'mediawiki.String' {
 
 // Only the lazily loaded panel uses this one, so the loader must not preload it.
 declare module 'mediawiki.util' {
-	export function getUrl( pageName?: string | null ): string;
+	export = mw.util;
 }
