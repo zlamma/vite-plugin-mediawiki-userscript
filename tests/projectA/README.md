@@ -12,8 +12,11 @@ run `npm run build` in the repository root.
 ## What it covers
 - `using` lists `vue`, `pinia`, `@wikimedia/codex`, `mediawiki.String` and
   `mediawiki.util`, so all of them come from ResourceLoader instead of npm.
-- `src/main.ts` mounts the app with `createMwApp`, which only MediaWiki's
-  build of Vue has (`src/vue-mw.d.ts` declares it).
+- `src/main.ts` mounts the `App` with `createMwApp`, which only MediaWiki's
+  build of Vue has, and the `App` uses `$i18n` for internationalization. The
+  plugin package provides the declarations and Vue module paths for these
+  MediaWiki additions through `tsconfig.app.vue-overrides.json`, which
+  `tsconfig.app.json` extends alongside Vue's DOM config.
 - `src/shared.ts` uses each import form that the plugin rewrites for
   ResourceLoader modules: default, named, renamed, namespace, and
   `export … from`.
