@@ -4,6 +4,9 @@
 		"types/vue.d.ts"
 	],
 	"compilerOptions": {
+		"types": [
+			"types-mediawiki",
+		],
 		"paths": {
 			// These entries are needed so that our `vue.d.ts` above can alter them
 			"vue": [
