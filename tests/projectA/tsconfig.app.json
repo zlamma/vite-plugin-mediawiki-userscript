@@ -1,5 +1,8 @@
 {
-	"extends": "@vue/tsconfig/tsconfig.dom.json",
+	"extends": [
+		"@vue/tsconfig/tsconfig.dom.json",
+		"vite-plugin-mediawiki-userscript/tsconfig.app.overrides.json",
+	],
 	"include": [
 		"env.d.ts",
 		"src/**/*",
@@ -11,11 +14,6 @@
 	"compilerOptions": {
 		"composite": true,
 		"baseUrl": ".",
-		"paths": {
-			"@/*": [
-				"./src/*"
-			]
-		},
 		"types": [
 			"types-mediawiki"
 		]

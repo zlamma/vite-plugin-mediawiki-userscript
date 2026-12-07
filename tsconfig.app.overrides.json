@@ -1,0 +1,20 @@
+{
+	"files": [
+		// Add wikimedia overrides to `vue`.
+		"types/vue.d.ts"
+	],
+	"compilerOptions": {
+		"paths": {
+			"@/*": [
+				"./src/*"
+			],
+			// These entries are needed so that our `vue.d.ts` above can alter them
+			"vue": [
+				"./node_modules/vue"
+			],
+			"@vue/runtime-dom": [
+				"./node_modules/@vue/runtime-dom"
+			]
+		}
+	},
+}
