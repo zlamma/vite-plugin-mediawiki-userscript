@@ -13,9 +13,6 @@
 	],
 	"compilerOptions": {
 		"composite": true,
-		"baseUrl": ".",
-		"types": [
-			"types-mediawiki"
-		]
+		"baseUrl": "."
 	}
 }

@@ -4,6 +4,9 @@
 		"types/vue.d.ts"
 	],
 	"compilerOptions": {
+		"types": [
+			"types-mediawiki",
+		],
 		"paths": {
 			"@/*": [
 				"./src/*"
