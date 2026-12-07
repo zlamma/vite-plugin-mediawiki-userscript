@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 // ResourceLoader module from MediaWiki core. Its module.exports is the default export.
+// Docs: https://doc.wikimedia.org/mediawiki-core/master/js/module-mediawiki.String.html
 declare module 'mediawiki.String' {
 	const moduleValue: {
 		byteLength( str: string ): number;
