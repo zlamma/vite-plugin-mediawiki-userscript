@@ -17,6 +17,8 @@
 	"files": [
 		"dist",
 		"assets",
+		"types",
+		"tsconfig.app.overrides.json",
 		"LICENSE"
 	],
 	"workspaces": [

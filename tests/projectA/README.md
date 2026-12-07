@@ -3,14 +3,20 @@ A Vue + Codex userscript that tests the plugin. `npm test` in the repository
 root builds it, and `tests/build-output.test.mjs` checks the output in `dist/`.
 It also works as a project for testing the plugin by hand on a real wiki.
 
-It imports the plugin from `../../dist/plugin.js`, so build the plugin first
-(`npm run build` in the repository root).
+The fixture depends on the repository-root package via `file:../..` and imports
+it as `vite-plugin-mediawiki-userscript`. Run `npm install` in the repository
+root to link the dependency; the root package's `prepare` script builds it.
+If dependencies are already installed but the build output is missing or stale,
+run `npm run build` in the repository root.
 
 ## What it covers
 - `using` lists `vue`, `pinia`, `@wikimedia/codex`, `mediawiki.String` and
   `mediawiki.util`, so all of them come from ResourceLoader instead of npm.
-- `src/main.ts` mounts the app with `createMwApp`, which only MediaWiki's
-  build of Vue has (`src/vue-mw.d.ts` declares it).
+- `src/main.ts` mounts the `App` with `createMwApp`, which only MediaWiki's
+  build of Vue has, and the `App` uses `$i18n` for internationalization. The
+  plugin package provides the declarations and Vue module paths for these
+  MediaWiki additions through `tsconfig.app.vue-overrides.json`, which
+  `tsconfig.app.json` extends alongside Vue's DOM config.
 - `src/shared.ts` uses each import form that the plugin rewrites for
   ResourceLoader modules: default, named, renamed, namespace, and
   `export … from`.

@@ -1,18 +1,16 @@
 /// <reference types="vite/client" />
 
 // ResourceLoader module from MediaWiki core. Its module.exports is the default export.
+// Docs: https://doc.wikimedia.org/mediawiki-core/master/js/module-mediawiki.String.html
 declare module 'mediawiki.String' {
-	interface MwString {
+	const moduleValue: {
 		byteLength( str: string ): number;
 		charAt( string: string, offset: number, backwards?: boolean ): string;
-	}
-	const mwString: MwString;
-	export default mwString;
-	export const byteLength: MwString[ 'byteLength' ];
-	export const charAt: MwString[ 'charAt' ];
+	};
+	export = moduleValue;
 }
 
 // Only the lazily loaded panel uses this one, so the loader must not preload it.
 declare module 'mediawiki.util' {
-	export function getUrl( pageName?: string | null ): string;
+	export = mw.util;
 }

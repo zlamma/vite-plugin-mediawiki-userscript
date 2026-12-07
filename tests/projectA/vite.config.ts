@@ -2,7 +2,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import inspect from 'vite-plugin-inspect';
-import mediawikiUserscript from '../../dist/plugin.js';
+import mediawikiUserscript from 'vite-plugin-mediawiki-userscript';
 
 // https://vitejs.dev/config/
 export default defineConfig( {

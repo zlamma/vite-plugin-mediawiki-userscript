@@ -109,7 +109,19 @@ You can then import them normally in your code, from any chunk. If the Vue
 plugin of Vite is enabled, you will be able to use SFC (`.vue`) files seamlessly
 with the MediaWiki-provided Vue.js. When `vue` is listed, imports of `@vue/runtime-dom`,
 `@vue/runtime-core` and `@vue/reactivity` also use the ResourceLoader `vue`
-module.
+module. The plugin also provides the TypeScript declaration for MediaWiki's
+`createMwApp` export and the `$i18n` translation utility. They can be added to your
+tsconfig's using the extension mechanism:
+```jsonc
+{
+  "extends": [
+    // Standard base config, as configured by the `npm create vite@latest ./ -- --template vue-ts`
+    "@vue/tsconfig/tsconfig.dom.json",
+    // Additinal base for `vite-plugin-mediawiki-userscript`
+    "vite-plugin-mediawiki-userscript/tsconfig.app.overrides.json",
+  ]
+}
+```
 
 Each RL module becomes a small ES module that loads  it with top-level await:
 `export default (await mw.loader.using(name))(name)`. A module's exports are
