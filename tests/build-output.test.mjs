@@ -19,7 +19,10 @@ const RL_MODULES = [ ...STARTUP_RL_MODULES, ...LAZY_RL_MODULES ];
 function listFiles( dir ) {
 	return readdirSync( dir, { withFileTypes: true } ).flatMap( ( dirent ) => {
 		const path = join( dir, dirent.name );
-		return dirent.isDirectory() ? listFiles( path ) : [ relative( dist, path ) ];
+		return dirent.isDirectory() ? listFiles( path ) : [
+			relative( dist, path )
+				.replaceAll( '\\', '/' ) // Support Windows developer machines
+		];
 	} );
 }
 
@@ -66,7 +69,8 @@ const files = listFiles( dist );
 const manifest = JSON.parse( read( '.vite/manifest.json' ) );
 const entry = manifest[ 'src/main.ts' ];
 const lazy = manifest[ 'src/LazyPanel.vue' ];
-const loader = read( LOADER );
+const loader = read( LOADER )
+	.replace( /\r\n/g, '\n' ); // Support Windows developer machines
 const chunks = files.filter( ( file ) => file.endsWith( '.js' ) && file !== LOADER );
 
 test( 'emits only ES module chunks, CSS, source maps, the manifest and the loader', () => {
