@@ -29,6 +29,7 @@
 		"lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore",
 		"lint:fix": "npm run lint --fix",
 		"prepack": "npm run lint && npm run clean && npm run build",
+		"prepare": "npm run build",
 		"test": "npm run build && npm run -w tests/projectA build && node --test tests/rewrite.test.mjs tests/build-output.test.mjs"
 	},
 	"dependencies": {
