@@ -19,11 +19,6 @@ export default defineConfig( {
 		vue(),
 		inspect()
 	],
-	resolve: {
-		alias: {
-			'@': fileURLToPath( new URL( './src', import.meta.url ) )
-		}
-	},
 	build: {
 		// tests/build-output.test.mjs reads the manifest.
 		manifest: true,

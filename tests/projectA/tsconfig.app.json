@@ -11,11 +11,6 @@
 	"compilerOptions": {
 		"composite": true,
 		"baseUrl": ".",
-		"paths": {
-			"@/*": [
-				"./src/*"
-			]
-		},
 		"types": [
 			"types-mediawiki"
 		]
